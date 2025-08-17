@@ -5,21 +5,33 @@ class SearchPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final TextEditingController _searchController = TextEditingController();
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.deepPurpleAccent,
         title: Text("SearchPage", style: TextStyle(color: Colors.white)),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.search_outlined, size: 60),
-            ),
-            Text("This is search Screen"),
-          ],
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextFormField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  labelText: "Search your text",
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+              Text("This is search Screen"),
+            ],
+          ),
         ),
       ),
     );

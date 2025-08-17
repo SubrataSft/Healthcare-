@@ -38,7 +38,12 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: 1,
+        currentIndex: SelectedPage,
+        backgroundColor: Colors.white,
+        selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.grey,
+        showUnselectedLabels: true,
+        elevation: 8,
         onTap: ItemTapped,
         type: BottomNavigationBarType.fixed,
         items: [
